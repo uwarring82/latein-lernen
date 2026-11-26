@@ -22,8 +22,18 @@ function save() {
   }
 }
 
+function selectDeck(id) {
+  state.active = id;
+  updateView();
+}
+
+el("deck-picker").addEventListener("change", event => selectDeck(event.target.value));
+
 const icons = { all: "≡", two: "II", three: "III", review: "↻" };
 for (const deck of decks) {
+  const option = new Option(deck.title, deck.id);
+  el("deck-picker").add(option);
+
   const button = document.createElement("button");
   button.type = "button";
   button.className = "deck";
@@ -39,13 +49,7 @@ for (const deck of decks) {
   count.textContent = deck.cards.length + " Vokabeln";
   label.append(title, count);
   button.append(tile, label);
-  button.addEventListener("click", () => {
-    state.active = deck.id;
-    render();
-    save();
-    focusCard();
-    if (matchMedia("(max-width:750px)").matches) el("round-label").scrollIntoView({ block: "start" });
-  });
+  button.addEventListener("click", () => selectDeck(deck.id));
   el("decks").append(button);
 }
 
@@ -58,7 +62,9 @@ function render() {
   const hits = answered - missed.length;
   el("score").textContent = state.points;
   el("round-label").textContent = r.retry ? deck.title + " · Nachholen" : deck.title;
-  el("position").textContent = done ? "Runde beendet" : "Karte " + (answered + 1) + " von " + r.cards.length;
+  el("deck-picker").value = deck.id;
+  const stage = r.retry ? "Nachholen" : "Karte";
+  el("position").textContent = done ? "Runde beendet" : stage + " " + (answered + 1) + " von " + r.cards.length;
   el("progress").style.width = (100 * answered / r.cards.length) + "%";
   for (const button of el("decks").children) button.setAttribute("aria-pressed", button.dataset.deck === state.active);
   el("play").hidden = done;
@@ -83,7 +89,6 @@ function render() {
   el("detail").lang = back ? "la" : "de";
   el("flip").hidden = back;
   el("grading").hidden = !back;
-  el("rate-label").hidden = !back;
   el("right").textContent = hits;
   el("wrong").textContent = missed.length;
   el("reward").textContent = r.retry ? "+5" : "+10";
