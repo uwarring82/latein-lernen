@@ -19,9 +19,10 @@ const currentWord = () => {
   return lookup(r.cards[r.answers.length]);
 };
 
-function save() {
+function save(retireOldState = false) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
+    if (retireOldState) localStorage.removeItem(oldKey);
   } catch {
     el("storage-warning").hidden = false;
   }
@@ -109,9 +110,9 @@ function render() {
   el("reward").textContent = r.retry ? "+5" : "+10";
 }
 
-function updateView(message = "") {
+function updateView(message = "", retireOldState = false) {
   render();
-  save();
+  save(retireOldState);
   el("announcement").textContent = message;
   if (!document.querySelector("dialog[open]")) {
     (el("summary").hidden ? el("prompt") : el("summary-title")).focus({ preventScroll: true });
@@ -248,7 +249,7 @@ el("confirm-action").onclick = () => {
   lastRating = null;
   el("confirm-reset").close();
   el("options").close();
-  updateView("Lernstand zurückgesetzt.");
+  updateView("Lernstand zurückgesetzt.", resetTarget === "everything");
 };
 
 window.addEventListener("storage", event => {
@@ -259,7 +260,7 @@ window.addEventListener("storage", event => {
   if (el("word-list").open) listWords();
 });
 render();
-save();
+save(true);
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })

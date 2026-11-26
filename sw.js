@@ -1,7 +1,7 @@
 // Change the release when changing any file in the offline bundle.
 const prefix = "latein-lernen:" + self.registration.scope + ":";
-const cacheName = prefix + "3.0.0";
-const files = ["./index.html", "./style.css?v=3", "./app.js?v=3", "./training.js?v=3", "./vocabulary.js?v=3",
+const cacheName = prefix + "3.0.1";
+const files = ["./index.html", "./style.css?v=3.1", "./app.js?v=3.1", "./training.js?v=3", "./vocabulary.js?v=3",
   "./scenes.js?v=3", "./scenes/ladentuer.svg", "./scenes/zeitstrahl.svg", "./scenes/gemeinsam-tragen.svg",
   "./manifest.webmanifest", "./icons/app-192.png", "./icons/app-512.png"];
 const urls = files.map(path => new URL(path, self.registration.scope).href);
