@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#164f43">
-  <meta name="description" content="Mit kurzen Karteikartenrunden den lateinischen Wortschatz der Lektionen 2 und 3 auf Deutsch üben.">
+  <meta name="description" content="Mit kurzen Karteikartenrunden lateinische Vokabeln in beide Richtungen üben.">
   <title>Latein lernen · Karteikarten</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23164f43'/%3E%3Ctext x='16' y='49' fill='%23fff5db' font-family='Georgia' font-size='48'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script type="module" src="./app.js?v=2"></script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/app-192.png">
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -21,7 +23,7 @@
 <main class="wrap">
   <div class="heading">
     <h1>Deine Lernrunde</h1>
-    <p>Nenne die deutsche Bedeutung. Dreh dann die Karte um.</p>
+    <p id="instruction">Nenne die deutsche Bedeutung. Dreh dann die Karte um.</p>
   </div>
   <div class="layout">
     <section class="trainer" aria-labelledby="round-label">
@@ -39,7 +41,7 @@
           <div class="card" id="card">
             <div class="corner tl" aria-hidden="true"></div><div class="corner tr" aria-hidden="true"></div>
             <div class="corner bl" aria-hidden="true"></div><div class="corner br" aria-hidden="true"></div>
-            <div class="meta"><span id="face"></span><span id="source"></span></div>
+            <div class="meta"><span id="face"></span><span id="source"></span><button type="button" class="scene-open" id="card-scene" hidden>Skizze ansehen</button></div>
             <div class="card-body">
               <div class="flourish" aria-hidden="true"><i></i></div>
               <div id="prompt" lang="la" tabindex="-1" role="heading" aria-level="3"></div>
@@ -66,6 +68,11 @@
           <button type="button" id="next" class="secondary">Neue Runde</button>
         </div>
       </div>
+      <div class="tools-row">
+        <button type="button" class="plain-button" id="open-options">Lernoptionen</button>
+        <button type="button" class="plain-button" id="undo" disabled>Rückgängig</button>
+      </div>
+      <p class="mastery" id="mastery"></p>
     </section>
     <aside class="shelf" aria-labelledby="deck-heading">
       <h2 id="deck-heading">Deine Lernstapel</h2>
@@ -81,9 +88,32 @@
 <dialog id="word-list" aria-labelledby="list-title">
   <div class="dialog-head"><h2 id="list-title">Wortliste</h2><button class="secondary" type="button" id="close-list">Schließen</button></div>
   <p id="list-info"></p>
+  <details id="scene-library"><summary>Merkhilfen entdecken</summary><div id="scene-links"></div></details>
   <label class="sr" for="query">Vokabel suchen</label>
   <input id="query" type="search" placeholder="Auf Latein oder Deutsch suchen">
   <div id="entries" role="region" aria-label="Gefundene Vokabeln" tabindex="0"></div>
+</dialog>
+<dialog id="scene-dialog" aria-labelledby="scene-title">
+  <div class="dialog-head"><h2 id="scene-title">Merkhilfe</h2><button class="secondary" type="button" id="close-scene">Schließen</button></div>
+  <div class="dialog-scroll"><img id="scene-img" alt=""><dl id="scene-examples"></dl></div>
+</dialog>
+<dialog id="options" aria-labelledby="options-title">
+  <div class="dialog-head"><h2 id="options-title">Lernoptionen</h2><button class="secondary" type="button" id="close-options">Schließen</button></div>
+  <div class="dialog-scroll">
+    <label for="direction">Abfragerichtung</label>
+    <select id="direction"><option value="la-de">Latein → Deutsch</option><option value="de-la">Deutsch → Latein</option></select>
+    <p>Jede Richtung hat eigene Lernfächer. Zweimal regulär hintereinander gewusst zählt als sicher. Nachholen bringt fünf Punkte.</p>
+    <p>Mit der Tastatur: Leertaste zum Umdrehen, <kbd>1</kbd> für „Noch üben“, <kbd>2</kbd> für „Gewusst“.</p>
+    <p id="offline-status" hidden></p>
+    <details><summary>Lernstand zurücksetzen</summary>
+      <div class="reset-actions"><button type="button" class="secondary" id="reset-deck"></button>
+      <button type="button" class="secondary" id="reset-all">Alles zurücksetzen</button></div>
+    </details>
+  </div>
+</dialog>
+<dialog id="confirm-reset" aria-labelledby="reset-title">
+  <h2 id="reset-title">Lernstand zurücksetzen?</h2><p id="reset-info"></p>
+  <div class="reset-actions"><button class="secondary" type="button" id="cancel-reset" autofocus>Abbrechen</button><button class="primary" type="button" id="confirm-action">Jetzt zurücksetzen</button></div>
 </dialog>
 </body>
 </html>

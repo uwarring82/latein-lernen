@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 570 174" role="img" aria-labelledby="title desc">
+  <title id="title">An der Ladentür</title>
+  <desc id="desc">Links steht die Figur vor der Tür. In der Mitte zeigt ihr Weg bis vor die Schwelle. Rechts führt er über die Schwelle hinein.</desc>
+  <defs>
+    <!-- Door, counter and awning repeat so that only the movement changes. -->
+    <g id="shop" stroke="#345749" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 92h141l-8-5H33z" fill="#dfd7be" stroke="none"/>
+      <path d="M36 87V32h119v55" fill="#f2e3c8"/>
+      <path d="M52 87V37h48v50" fill="#48705a"/>
+      <path d="m97 39-13 5v39l13 3z" fill="#aa8b5e"/>
+      <path d="M52 88h48" stroke="#fdf7e6" stroke-width="4"/>
+      <path d="M51 91h50" stroke="#6b7053" stroke-width="2"/>
+      <path d="M111 49h31v24h-31z" fill="#e4dec7"/>
+      <path d="M109 74h35v5h-35z" fill="#ba9e6c"/>
+      <path d="M116 72v-4q-3-3 0-7l2-2h4l2 2q3 4-1 7v4m9 0v-3q-3-4 0-7h4q3 3 0 7v3" fill="#bb8054" stroke-width="1.7"/>
+      <path d="m39 18 114 1 6 18H31z" fill="#c68156"/>
+      <path d="m50 19-5 17m23-17-3 17m23-17v17m19-17 2 17m17-17 4 17m13-17 5 17" stroke="#ead7ab" stroke-width="8"/>
+      <path d="M31 37h128M39 18h114" fill="none"/>
+      <path d="M22 93h28m54 0h60" stroke="#cbc2a8" stroke-width="2"/>
+    </g>
+    <g id="person" stroke="#304d40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="0" cy="2" rx="12" ry="3" fill="#d7cfb5" stroke="none"/>
+      <path d="m-5-16-1 15h-4m12-15 3 15h5" fill="none"/>
+      <path d="m-4-33-4 18h13l-2-18z" fill="#b86c45"/>
+      <path d="m2-29 4 8 5-1" fill="none"/>
+      <path d="M-4-35q-4-5-1-9 5-5 9 0l1 4 2 2h-3q0 5-6 4z" fill="#e5ba91"/>
+      <path d="M-6-40q-2-9 6-9 5 0 6 5l-8-1-2 6z" fill="#324b40" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <rect width="570" height="174" rx="9" fill="#faf4e5"/>
+  <g stroke="#cebfa0" stroke-width="1.4"><path d="M190 14v147m190-147v147"/></g>
+  <g transform="translate(0 4)">
+    <use xlink:href="#shop"/>
+    <use xlink:href="#person" x="75" y="121"/>
+  </g>
+  <g transform="translate(190 4)">
+    <use xlink:href="#shop"/>
+    <use xlink:href="#person" x="29" y="121"/>
+    <!-- The tip ends in the street, below the sill at y=91. -->
+    <path d="M47 121q16-2 26-15" fill="none" stroke="#934b2e" stroke-width="4.3" stroke-linecap="round"/>
+    <path d="m66 105 12-5-3 13z" fill="#934b2e"/>
+  </g>
+  <g transform="translate(380 4)">
+    <use xlink:href="#shop"/>
+    <use xlink:href="#person" x="29" y="121"/>
+    <path d="M47 121q27-4 29-44" fill="none" stroke="#fff0d1" stroke-width="7" stroke-linecap="round"/>
+    <path d="M47 121q27-4 29-44" fill="none" stroke="#934b2e" stroke-width="4.3" stroke-linecap="round"/>
+    <path d="m69 79 7-13 7 13z" fill="#934b2e" stroke="#fff0d1" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <g fill="#244c3e" font-family="Georgia, serif" font-size="25" font-style="italic" text-anchor="middle">
+    <text x="95" y="158">ante</text><text x="285" y="158">ad</text><text x="475" y="158">in</text>
+  </g>
+</svg>
